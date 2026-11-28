@@ -399,6 +399,27 @@ body{font-size:15.5px}
 .todo .t,.row,.item .t1,.draft .t1{font-size:13px}
 .item .t2,.draft .t2,.pc-sub{font-size:11.5px}
 .tag,.tg,.bst{font-size:10px}
+
+/* ---------- 서재: 유입 KPI(검색·홈판 나란히) ---------- */
+.stat.wide{grid-column:1 / -1;padding:11px 13px 12px}
+.stat .pill{
+  flex:0 0 auto;display:inline-block;font-size:10px;font-weight:900;line-height:1.2;
+  padding:4px 9px;border-radius:999px;white-space:nowrap;
+  background:#FBEFD8;border:1px solid #EFDCB7;color:#8C5C36;
+}
+.if-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.if-h .lbl{font-size:11px;color:var(--muted);font-weight:800}
+.if-h .lbl b{color:var(--ink2);font-weight:900}
+.if-row{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:6px;margin-top:6px}
+.if-col{min-width:0}
+.if-col .k{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.if-col .v{font-size:22px;font-weight:900;color:var(--brown-d);letter-spacing:-1px;line-height:1.25;margin-top:1px;white-space:nowrap}
+.if-col .v small{font-size:11px;font-weight:800;color:var(--ink2);margin-left:1px}
+.if-div{width:1px;height:28px;background:#EBDCC5;justify-self:center}
+@media (max-width:340px){
+  .if-col .v{font-size:20px}
+  .if-h .pill{font-size:9.5px;padding:3px 7px}
+}
 </style>
 </head>
 <body>
@@ -497,10 +518,10 @@ body{font-size:15.5px}
       <div class="card" style="margin-top:14px;background:linear-gradient(180deg,#FFFDF8,#FBF3E5)">
         <div class="row" style="border-bottom:0;padding:2px 0">
           <span class="k" style="font-size:12px">📌 제일 급한 것</span>
-          <span class="v" style="font-size:12px">웰핀 히터 사진 → 10번째 글</span>
+          <span class="v" style="font-size:12px">PS5 슬림 택배 발송</span>
         </div>
         <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;font-weight:600">
-          사진 2~3장만 보내 주시면 제가 글 초안까지 바로 잡아 둘게요. 저장은 마지막에 한 번만 할게요.
+          박스가 없으니 에어캡으로 이중 포장해 주세요. 운송장 번호만 알려 주시면 배송 조회까지 제가 챙길게요. (11월 10편 목표는 달성 🎉)
         </p>
       </div>
     </section>
@@ -514,31 +535,46 @@ body{font-size:15.5px}
         </div>
         <div class="pc-top" style="margin-bottom:6px">
           <span style="font-size:11.5px;color:var(--muted);font-weight:800">11월 목표 10편</span>
-          <span style="font-size:11.5px;font-weight:900;color:var(--brown)">9편 공개 · <span style="color:#C08A3E">1편 남음</span></span>
+          <span style="font-size:11.5px;font-weight:900;color:var(--brown)">10편 공개 · <span style="color:#2F8B58">목표 달성 🎉</span></span>
         </div>
-        <div class="bar"><i style="width:90%"></i></div>
+        <div class="bar"><i style="width:100%"></i></div>
 
         <div class="stats">
           <div class="stat hl">
             <div class="lbl">공개한 글</div>
-            <div class="num">9<small>편</small></div>
-            <div class="sub">목표까지 딱 1편</div>
+            <div class="num">10<small>편</small></div>
+            <div class="sub">11월 목표 달성!</div>
           </div>
           <div class="stat">
             <div class="lbl">11/27 조회수</div>
             <div class="num">88<small>회</small></div>
-            <div class="sub">확정 마감</div>
+            <div class="sub">순방문자 79명 · 확정 마감</div>
           </div>
-          <div class="stat">
-            <div class="lbl">11/27 순방문자</div>
-            <div class="num">79<small>명</small></div>
-            <div class="sub">처음 100명 넘긴 주</div>
+          <div class="stat wide">
+            <div class="if-h">
+              <span class="lbl">유입 경로 <b>11/27</b></span>
+              <span class="pill">📱 모바일 홈판 9일 연속</span>
+            </div>
+            <div class="if-row">
+              <div class="if-col">
+                <div class="k">검색 유입</div>
+                <div class="v">71.77<small>%</small></div>
+              </div>
+              <span class="if-div" aria-hidden="true"></span>
+              <div class="if-col">
+                <div class="k">홈판 유입</div>
+                <div class="v">21.18<small>%</small></div>
+              </div>
+            </div>
           </div>
-          <div class="stat">
-            <div class="lbl">검색 유입</div>
-            <div class="num">71.77<small>%</small></div>
-            <div class="sub">모바일 홈판 9일 연속</div>
-          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:11px 14px;display:flex;gap:10px;align-items:center">
+        <div style="width:32px;height:32px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;font-size:15px;background:#F8EEDD;border:1px solid #F0E1C9">🆕</div>
+        <div style="min-width:0">
+          <div style="font-size:10.5px;font-weight:800;color:var(--green)">오늘 밤 발행 · 10번째 글</div>
+          <div style="font-size:12px;font-weight:800;color:var(--ink);line-height:1.55;margin-top:2px;word-break:keep-all">[육아일기] 5개월 아기 뒤집기 지옥 시작… 기저귀 갈이대와 이별한 이유ㅋㅋㅋ</div>
         </div>
       </div>
 
@@ -557,7 +593,7 @@ body{font-size:15.5px}
           <div class="tile">🔥</div>
           <div>
             <div class="t1">웰핀 에어히터 프로2</div>
-            <div class="t2">언박싱 영상 완료 · <b>실사용 사진 2~3장 대기</b><br>사진만 오면 바로 11월 10번째 글이 돼요</div>
+            <div class="t2">언박싱 영상 완료 · <b>실사용 사진 2~3장 대기</b><br>사진만 오면 다음 글(11번째)로 바로 써 둘게요</div>
           </div>
         </div>
         <div class="draft">
@@ -571,7 +607,7 @@ body{font-size:15.5px}
 
       <div class="card" style="background:linear-gradient(180deg,#FFFDF8,#FBF3E5)">
         <p style="margin:0;font-size:11.5px;color:#7A5031;line-height:1.7;font-weight:700">
-          💡 12월 초 애드포스트 신청을 노리고 있어요. 10편만 채우면 조건이 한 칸 더 가까워져요.
+          💡 11월 10편 목표 달성! 이제 12월 초 애드포스트 신청만 남았어요.
         </p>
       </div>
     </section>
@@ -756,21 +792,21 @@ body{font-size:15.5px}
       rows:[
         ["오늘", "11월 28일 토요일"],
         ["할 일", "작업실 탭에 6건 정리"],
-        ["이번 주 목표", "\u2018오늘도 찰떡\u2019 10번째 글"],
+        ["이번 주 목표", "\u2018오늘도 찰떡\u2019 10편 달성 🎉"],
         ["지금", "민채 대표님 지시 기다리는 중"]
       ],
-      note:"민채 대표님, 오늘은 10번째 글 하나만 마무리하면 11월 목표 달성이에요 💛"
+      note:"민채 대표님, 11월 10편 목표 달성했어요! 다음은 12월 초 애드포스트 신청이에요 💛"
     },
     blog: {
       icon:"📚", name:"문학실", sub:"오늘도 찰떡 · 글 쓰는 방", status:"가동 중",
       rows:[
-        ["공개한 글", "9편 (목표 10편)"],
+        ["공개한 글", "10편 (11월 목표 달성)"],
         ["어제 조회수", "88회 · 방문자 79명"],
         ["검색 유입", "71.77%"],
-        ["모바일 홈판", "9일 연속 노출"],
+        ["홈판 유입", "21.18% · 9일 연속"],
         ["어제 1위", "라라밤 선반 23회"]
       ],
-      note:"웰핀 히터 사진 2~3장만 오면 바로 10번째 글 쓸 수 있어요!"
+      note:"10번째 글까지 발행 완료! 웰핀 히터 사진이 오면 11번째 글도 바로 써 둘게요."
     },
     stock: {
       icon:"🪙", name:"화수분실", sub:"사진 심사 · 후기 적립", status:"가동 중",
@@ -800,7 +836,7 @@ body{font-size:15.5px}
       rows:[
         ["지금", "찰떡이 낮잠 타임"],
         ["이번 주 하이라이트", "방문자 100명 돌파 (11/25)"],
-        ["남은 한 걸음", "9편 → 10편"],
+        ["남은 한 걸음", "12월 초 애드포스트 신청"],
         ["또치 한마디", "천천히 해도 괜찮아요"]
       ],
       note:"잠깐 쉬어도 괜찮아요. 나머지는 제가 챙겨 둘게요 ☕"
@@ -868,7 +904,7 @@ body{font-size:15.5px}
 
   /* ---------- 작업실 ---------- */
   var TODOS = [
-    {id:"t1", t:"웰핀 히터 실사용 사진 2~3장 찍기 → \u2018오늘도 찰떡\u2019 11월 10번째 글 완성", tags:[["블로그",""]]},
+    {id:"t1", t:"웰핀 히터 실사용 사진 2~3장 찍기 → 다음 글(11번째) 후보로 올리기", tags:[["블로그",""]]},
     {id:"t2", t:"스윙키 보드 공구(79,000원) vs 중고 에어스텝퍼(5만 원대) 고르기", tags:[["고민 중","y"]]},
     {id:"t3", t:"네이버 본계정 웰핀 히터 구매확정 9,750원 챙기기", tags:[["수익","g"]]},
     {id:"t4", t:"iCloud 공유앨범에 스톡 사진 원본 추가하기", tags:[["스톡",""]]},
@@ -1057,7 +1093,7 @@ body{font-size:15.5px}
   /* ---------- 메모 ---------- */
   var MEMO_KEY = "ddochi_office_memos_v1";
   var SEED = [
-    {id:1001, title:"12월 애드포스트 신청 준비", body:"11월 마지막 글 1편만 마무리하면 공개 10편!\n12월 초에 애드포스트 신청하기.", date:"2026.11.28"},
+    {id:1001, title:"12월 애드포스트 신청 준비", body:"11월 10편 공개 완료 (뒤집기 지옥 육아일기까지!) 🎉\n12월 초에 애드포스트 신청하기.", date:"2026.11.28"},
     {id:1002, title:"스톡 사진 다음 컷", body:"iCloud 공유앨범에 새로 들어온 원본 중 사람·로고 없는 컷만 골라서 추가 업로드하기.", date:"2026.11.28"}
   ];
   var memos = load(MEMO_KEY, null);
