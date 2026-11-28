@@ -239,6 +239,48 @@ main{padding:2px 16px 0}
   appearance:none;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card-soft);
   color:var(--muted);font-size:10.5px;font-weight:800;padding:7px 12px;border-radius:999px;
 }
+/* 할 일 추가 */
+.add-card{padding:10px 12px;margin-bottom:2px}
+.add-row{display:flex;align-items:center;gap:7px}
+.todo-input{
+  flex:1 1 auto;min-width:0;width:100%;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink);
+  background:#FFFCF6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;transition:.18s;
+}
+.todo-input::placeholder{color:#BFAE9B;font-weight:600;font-size:11.5px}
+.todo-input:focus{border-color:#CFA873;box-shadow:0 0 0 3px rgba(201,161,113,.15);background:#FFFDF9}
+.add-btn{
+  appearance:none;font-family:inherit;cursor:pointer;flex:0 0 auto;white-space:nowrap;
+  border:1px solid #6B4326;background:linear-gradient(160deg,#8E5E38,#6B4326);color:#FFF8EC;
+  font-size:12px;font-weight:900;padding:10px 15px;border-radius:12px;box-shadow:0 5px 12px rgba(107,67,38,.2);
+  transition:.18s;
+}
+.add-btn:active{transform:scale(.96);box-shadow:0 3px 8px rgba(107,67,38,.18)}
+.todo-del{
+  appearance:none;font-family:inherit;cursor:pointer;flex:0 0 auto;align-self:center;
+  border:0;background:transparent;color:#C6B4A0;font-size:17px;line-height:1;font-weight:900;
+  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;padding:0;transition:.15s;
+}
+.todo-del:active{color:#C0684F;background:#FBEEE4}
+.tg.c{background:#F4EFE8;color:#8B7A67;border-color:#E8DCCB}
+/* 하단 액션 */
+.todo-actions{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:10px}
+.copy-btn{
+  appearance:none;font-family:inherit;cursor:pointer;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+  border:1px solid #E3B872;background:linear-gradient(160deg,#FFF3DC,#FBE6BE);color:#7A5031;
+  font-size:13px;font-weight:900;line-height:1.35;padding:13px 12px;border-radius:15px;
+  box-shadow:0 6px 16px rgba(163,116,53,.16);transition:.18s;
+}
+.copy-btn:active{transform:scale(.985)}
+.copy-btn.done{border-color:#BFE4CD;background:linear-gradient(160deg,#EAF7EF,#D9F0E2);color:#2F8B58;font-size:11.5px;padding:12px 10px}
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  z-index:80;max-width:calc(100% - 36px);
+  background:rgba(92,58,33,.96);color:#FFF6E6;font-size:12px;font-weight:800;line-height:1.45;
+  padding:11px 17px;border-radius:999px;text-align:center;
+  box-shadow:0 10px 24px rgba(80,50,26,.28);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- blog ---------- */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -435,11 +477,19 @@ body{font-size:15.5px}
         <div class="store-warn">⚠️ 이 브라우저는 저장이 잠겨 있어서, 창을 닫으면 체크가 초기화될 수 있어요.</div>
       </div>
 
-      <div class="sec-title">지금 할 일 <span class="n">5</span></div>
+      <div class="card add-card">
+        <div class="add-row">
+          <input class="todo-input" id="todoInput" type="text" placeholder="또치한테 시킬 일이나 할 일 적기..." maxlength="80" autocomplete="off" enterkeyhint="done" aria-label="할 일 추가">
+          <button class="add-btn" id="todoAdd" type="button">추가</button>
+        </div>
+      </div>
+
+      <div class="sec-title">지금 할 일 <span class="n" id="todosN">5</span></div>
       <div id="todoList"></div>
 
-      <div style="display:flex;justify-content:flex-end;margin-top:2px">
-        <button class="mini-btn" id="todoReset">체크 모두 지우기</button>
+      <div class="todo-actions">
+        <button class="copy-btn" id="todoCopy" type="button"><span aria-hidden="true">📋</span> 복사해서 또치한테 보내기</button>
+        <button class="mini-btn" id="todoReset" type="button">체크 모두 지우기</button>
       </div>
 
       <div class="card" style="margin-top:14px;background:linear-gradient(180deg,#FFFDF8,#FBF3E5)">
@@ -646,6 +696,8 @@ body{font-size:15.5px}
 
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <div class="foot">
     <b>또치 비서실</b> · 민채님 전용<br>
     체크리스트와 메모는 민채님 기기 브라우저에만 저장돼요 · 2026. 11. 28. 기준
@@ -808,19 +860,33 @@ body{font-size:15.5px}
     {id:"t5", t:"당근 세이지폴 초기 택배비 정산", tags:[["당근",""]]}
   ];
   var TODO_KEY = "ddochi_office_todos_v1";
+  var CUSTOM_KEY = "ddochi_office_custom_todos_v1";
   var done = load(TODO_KEY, {});
+  if(!done || typeof done !== "object" || Array.isArray(done)) done = {};
+  var custom = load(CUSTOM_KEY, []);
+  if(!Array.isArray(custom)) custom = [];
   var todoList = document.getElementById("todoList");
+  var todoInput = document.getElementById("todoInput");
+  var todoCopyBtn = document.getElementById("todoCopy");
+  var COPY_LABEL = '<span aria-hidden="true">📋</span> 복사해서 또치한테 보내기';
+  var copyTimer = null;
+
+  function allTodos(){ return TODOS.concat(custom); }
 
   function renderTodos(){
-    todoList.innerHTML = TODOS.map(function(td){
+    todoList.innerHTML = allTodos().map(function(td){
       var isDone = !!done[td.id];
-      var tags = td.tags.map(function(t){
-        return '<span class="tg ' + t[1] + '">' + t[0] + '</span>';
+      var tags = (td.tags || []).map(function(t){
+        return '<span class="tg ' + t[1] + '">' + esc(t[0]) + '</span>';
       }).join("");
-      return '<label class="todo' + (isDone ? " done" : "") + '" data-id="' + td.id + '">' +
+      var del = td.custom
+        ? '<button class="todo-del" type="button" data-del="' + esc(td.id) + '" aria-label="이 할 일 삭제">×</button>'
+        : "";
+      return '<label class="todo' + (isDone ? " done" : "") + '" data-id="' + esc(td.id) + '">' +
         '<input type="checkbox"' + (isDone ? " checked" : "") + '>' +
         '<span class="box"></span>' +
-        '<span class="txt"><span class="t">' + td.t + '</span><span class="tags">' + tags + '</span></span>' +
+        '<span class="txt"><span class="t">' + esc(td.t) + '</span><span class="tags">' + tags + '</span></span>' +
+        del +
       '</label>';
     }).join("");
 
@@ -834,24 +900,142 @@ body{font-size:15.5px}
         refreshProgress();
       });
     });
+
+    Array.prototype.forEach.call(todoList.querySelectorAll(".todo-del"), function(btn){
+      btn.addEventListener("click", function(ev){
+        ev.preventDefault();
+        ev.stopPropagation();
+        var id = btn.getAttribute("data-del");
+        custom = custom.filter(function(td){ return td.id !== id; });
+        if(done[id]){ delete done[id]; save(TODO_KEY, done); }
+        save(CUSTOM_KEY, custom);
+        renderTodos();
+        toast("할 일을 지웠어요");
+      });
+    });
     refreshProgress();
   }
 
   function refreshProgress(){
-    var n = TODOS.filter(function(td){ return done[td.id]; }).length;
-    document.getElementById("todoCount").innerHTML = n + " / " + TODOS.length + ' <span>완료</span>';
-    document.getElementById("todoBar").style.width = (n / TODOS.length * 100) + "%";
+    var all = allTodos();
+    var total = all.length;
+    var n = all.filter(function(td){ return done[td.id]; }).length;
+    document.getElementById("todosN").textContent = total;
+    document.getElementById("todoCount").innerHTML = n + " / " + total + ' <span>완료</span>';
+    document.getElementById("todoBar").style.width = (total ? (n / total * 100) : 0) + "%";
     var msg = document.getElementById("todoMsg");
-    if(n === 0){ msg.textContent = "오늘 할 일 5개, 하나씩 지워 가요 💛"; }
-    else if(n === TODOS.length){ msg.textContent = "오늘 거 전부 끝! 민채님 오늘 대단해요 🎉"; }
-    else { msg.textContent = n + "개 끝냈어요. 남은 " + (TODOS.length - n) + "개도 가볍게 가요!"; }
+    if(total === 0){ msg.textContent = "할 일을 적어서 하나씩 추가해 보세요 💛"; }
+    else if(n === 0){ msg.textContent = "오늘 할 일 " + total + "개, 하나씩 지워 가요 💛"; }
+    else if(n === total){ msg.textContent = "오늘 거 전부 끝! 민채님 오늘 대단해요 🎉"; }
+    else { msg.textContent = n + "개 끝냈어요. 남은 " + (total - n) + "개도 가볍게 가요!"; }
   }
   renderTodos();
+
+  function addTodo(){
+    var text = String(todoInput.value || "").replace(/\s+/g, " ").trim();
+    if(!text){
+      todoInput.focus();
+      todoInput.style.borderColor = "#D79C7E";
+      setTimeout(function(){ todoInput.style.borderColor = ""; }, 1200);
+      return;
+    }
+    var item = { id: "c" + Date.now(), t: text, tags: [["내가 추가", "c"]], custom: true };
+    custom.push(item);
+    save(CUSTOM_KEY, custom);
+    todoInput.value = "";
+    renderTodos();
+    var el = todoList.querySelector('.todo[data-id="' + item.id + '"]');
+    if(el){ try{ el.scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){} }
+    todoInput.focus();
+  }
+
+  document.getElementById("todoAdd").addEventListener("click", addTodo);
+  todoInput.addEventListener("keydown", function(ev){
+    if(ev.isComposing) return;
+    if(ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); addTodo(); }
+  });
 
   document.getElementById("todoReset").addEventListener("click", function(){
     done = {};
     save(TODO_KEY, done);
     renderTodos();
+  });
+
+  /* ---------- 복사해서 또치한테 보내기 ---------- */
+  function legacyCopy(text){
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var el, range, sel, ok = false;
+    if(isIOS){
+      el = document.createElement("div");
+      el.contentEditable = "true";
+      el.textContent = text;
+    } else {
+      el = document.createElement("textarea");
+      el.value = text;
+      el.setAttribute("readonly", "");
+    }
+    el.setAttribute("aria-hidden", "true");
+    el.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;margin:0;padding:0;border:0;outline:0;opacity:0;z-index:-1;font-size:16px;white-space:pre-wrap;-webkit-user-select:text;user-select:text;";
+    document.body.appendChild(el);
+    try{
+      if(isIOS){
+        range = document.createRange();
+        range.selectNodeContents(el);
+        sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } else {
+        el.focus();
+        el.select();
+        el.setSelectionRange(0, text.length);
+      }
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    try{ window.getSelection().removeAllRanges(); }catch(e){}
+    try{ document.body.removeChild(el); }catch(e){}
+    return !!ok;
+  }
+
+  function copyToClipboard(text){
+    return new Promise(function(resolve){
+      var canModern = !!(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext);
+      if(!canModern){ resolve(legacyCopy(text)); return; }
+      navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(legacyCopy(text)); });
+    });
+  }
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  todoCopyBtn.addEventListener("click", function(){
+    var left = allTodos().filter(function(td){ return !done[td.id]; });
+    if(!left.length){
+      toast("모두 완료됐어요! 오늘 할 일 끝 🎉");
+      return;
+    }
+    var text = "또치야 이거 해줘!\n" + left.map(function(td){ return "- " + td.t; }).join("\n");
+    copyToClipboard(text).then(function(ok){
+      if(!ok){
+        toast("자동 복사가 안 됐어요. 목록을 길게 눌러 복사해 주세요 😢");
+        return;
+      }
+      todoCopyBtn.classList.add("done");
+      todoCopyBtn.innerHTML = "복사 완료! 피클 채팅에 붙여넣기 하세요 💛";
+      toast("복사 완료! 피클 채팅에 붙여넣기 하세요 💛");
+      if(copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){
+        todoCopyBtn.classList.remove("done");
+        todoCopyBtn.innerHTML = COPY_LABEL;
+      }, 2500);
+    });
   });
 
   /* ---------- 메모 ---------- */
