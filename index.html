@@ -8,6 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F7EFE4">
 <title>또치 비서실</title>
+<!-- 둥근 한글 웹폰트: 배달의민족 주아체 (Google Fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F7EFE4;
@@ -30,7 +34,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  font-family:"Jua",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
   color:var(--ink);
   background:#F7EEE2;
   min-height:100vh;
@@ -336,6 +340,22 @@ body.no-store .store-warn{display:block}
   .live .dot{animation:none}
   .panel.active{animation:none}
 }
+
+/* ---------- 둥근 폰트(주아체) 전역 적용 ---------- */
+/* 주아체는 한 가지 굵기(400)라서, 좁촘한 자간을 풀고 작은 글씨를 살짝 키워
+   모바일에서 뭉개지지 않게 맞춘다. */
+body,button,input,textarea,select,.tab,.chip,.memo-title,.memo-body{
+  font-family:"Jua",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif !important;
+}
+body,body *{letter-spacing:normal !important}
+body{font-size:15.5px}
+.brand-text p{font-size:12px}
+.tab{font-size:11px}
+.sec-title{font-size:13px}
+.stat .lbl,.stat .sub,.pc-sub,.foot{font-size:11px}
+.todo .t,.row,.item .t1,.draft .t1{font-size:13px}
+.item .t2,.draft .t2,.pc-sub{font-size:11.5px}
+.tag,.tg,.bst{font-size:10px}
 </style>
 </head>
 <body>
