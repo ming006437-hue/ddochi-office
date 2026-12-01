@@ -205,6 +205,19 @@ main{padding:2px 16px 0}
   font-size:12px;color:#7A5031;line-height:1.65;font-weight:600;
 }
 
+/* ---------- 또치 회계실 열기 ---------- */
+.open-ledger{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin:0 16px 12px;padding:13px 16px;border-radius:16px;
+  background:linear-gradient(150deg,#F3F9FF 0%,#E4F1FE 100%);
+  border:1px solid #CFE4FA;box-shadow:0 3px 10px rgba(93,143,198,.14);
+  color:#2C67A8;font-size:13px;font-weight:900;letter-spacing:-0.3px;
+  text-decoration:none;
+}
+.open-ledger:active{transform:scale(.98)}
+.open-ledger .arw{margin-left:auto;font-size:12px;color:#5B96D4;font-weight:900}
+.open-ledger.in-brief{margin:-4px 16px 15px}
+
 /* ---------- todo ---------- */
 .progress-card{background:linear-gradient(180deg,#FFFDF8,#FBF3E5)}
 .pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
@@ -643,6 +656,7 @@ body{font-size:15.5px}
 
     <!-- ============ 4. 금고 ============ -->
     <section class="panel" id="panel-money" role="tabpanel">
+      <a class="open-ledger" href="./ledger/">📒 또치 회계실 열기 <span class="arw">→</span></a>
       <div class="card money">
         <div class="money-top">
           <div>
@@ -856,7 +870,8 @@ body{font-size:15.5px}
         '<span class="status' + ((p.status === "대기 중" || p.status === "준비 중") ? " wait" : "") + '">' + p.status + '</span>' +
       '</div>' +
       '<div class="brief-rows">' + rows + '</div>' +
-      '<div class="brief-note">' + p.note + '</div>';
+      '<div class="brief-note">' + p.note + '</div>' +
+      (key === "shop" ? '<a class="open-ledger in-brief" href="./ledger/">📒 또치 회계실 열기 <span class="arw">→</span></a>' : '');
     briefEl.classList.add("show");
   }
 
