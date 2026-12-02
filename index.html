@@ -900,7 +900,7 @@ a.item:active{transform:scale(.99)}
           <span style="font-size:10.5px;color:var(--muted);font-weight:800">이 기기에만 저장</span>
         </div>
         <div class="memo-form">
-          <input class="memo-title" id="memoTitle" type="text" placeholder="제목 (예: 12월 애드포스트 신청)" maxlength="60">
+          <input class="memo-title" id="memoTitle" type="text" placeholder="제목 (예: 오늘의 화제 소재 메모)" maxlength="60">
           <textarea class="memo-body" id="memoBody" placeholder="내용을 적어 주세요. 저장하면 이 기기에 계속 남아 있어요."></textarea>
           <button class="btn-primary" id="memoSave">메모 저장하기</button>
           <div class="store-warn">⚠️ 이 브라우저는 저장이 잠겨 있어서, 창을 닫으면 메모가 사라질 수 있어요.</div>
@@ -1348,7 +1348,7 @@ a.item:active{transform:scale(.99)}
   /* ---------- 메모 ---------- */
   var MEMO_KEY = "ddochi_office_memos_v1";
   var SEED = [
-    {id:1001, title:"12월 애드포스트 신청 준비", body:"11월 12편 공개 완료 (빕 3종 비교까지!) 🎉\n12/1 본계정에 미디어 추가 신청하고, 1:1 문의 답변 오면 이어서 진행하기.", date:"2026.12.01"},
+    {id:1001, title:"오늘의 화제 통계 채우기", body:"12/1 첫 글·12/2 국민연금 글 통계 캡처를 받으면 서재 '오늘의 화제' 탭에 넣어 두기.\n'오늘도 찰떡' 애드포스트는 12/2 승인 완료 🎉", date:"2026.12.03"},
     {id:1002, title:"스톡 사진 다음 컷", body:"iCloud 공유앨범에 새로 들어온 원본 중 사람·로고 없는 컷만 골라서 추가 업로드하기.", date:"2026.11.28"}
   ];
   var memos = load(MEMO_KEY, null);
