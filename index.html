@@ -444,6 +444,21 @@ body{font-size:15.5px}
 .if-col .v{font-size:22px;font-weight:900;color:var(--brown-d);letter-spacing:-1px;line-height:1.25;margin-top:1px;white-space:nowrap}
 .if-col .v small{font-size:11px;font-weight:800;color:var(--ink2);margin-left:1px}
 .if-div{width:1px;height:28px;background:#EBDCC5;justify-self:center}
+/* 모바일 홈판 연속 기록 배지 */
+.streak{
+  display:inline-flex;align-items:center;gap:3px;margin-top:5px;
+  font-size:10px;font-weight:900;line-height:1.2;letter-spacing:0;white-space:nowrap;
+  padding:3.5px 8px;border-radius:999px;color:#FFF7F0;
+  background:linear-gradient(135deg,#FF9A45,#F04E23);border:1px solid #E0471E;
+  box-shadow:0 2px 6px rgba(224,71,30,.26);
+}
+.streak .pe{font-size:10px}
+.if-streak-note{
+  margin:8px 0 0;padding:6px 9px;border-radius:10px;
+  font-size:10.5px;font-weight:800;line-height:1.6;color:#A94C22;word-break:keep-all;
+  background:#FFF5EC;border:1px dashed #F6C6A5;
+}
+.if-streak-note b{font-weight:900;color:#D9430F}
 @media (max-width:340px){
   .if-col .v{font-size:20px}
   .if-h .pill{font-size:9.5px;padding:3px 7px}
@@ -650,6 +665,7 @@ a.item:active{transform:scale(.99)}
                 <div class="if-col">
                   <div class="k">모바일 홈판</div>
                   <div class="v">12.50<small>%</small></div>
+                  <span class="streak"><span class="pe" aria-hidden="true">🔥</span> 14일 연속</span>
                 </div>
               </div>
               <div class="if-detail">
@@ -659,6 +675,7 @@ a.item:active{transform:scale(.99)}
                 <div class="ir"><span>PC 블로그검색</span><b>3.33%</b></div>
                 <div class="ir"><span>기타</span><b>4.16%</b></div>
               </div>
+              <p class="if-streak-note">🔥 네이버 메인_모바일_홈판 <b>14일 연속</b> — 11/29 11일 → 11/30 12일 → 12/01 13일 → 12/02 14일</p>
             </div>
           </div>
         </div>
@@ -1003,7 +1020,7 @@ a.item:active{transform:scale(.99)}
       rows:[
         ["오늘도 찰떡", "공개 14편 · 12/2 124회·118명"],
         ["검색 유입", "83.3% (모바일 통합 41.67% 포함)"],
-        ["모바일 홈판", "12.50%"],
+        ["모바일 홈판", "12.50% · 🔥 14일 연속"],
         ["12/2 톱", "아기 빕 23회 · 트롤리 20회 · 라라밤 17회"],
         ["애드포스트", "12/2 15:05 승인 완료 🎉"],
         ["오늘의 화제", "공개 4편 · 12/2 9회(검색 80%) · 보류"]
