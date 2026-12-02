@@ -449,6 +449,53 @@ body{font-size:15.5px}
   .if-h .pill{font-size:9.5px;padding:3px 7px}
   .if-h .pill .pe{display:none}
 }
+
+/* ---------- 서재: 블로그 전환 세그먼트 ---------- */
+.seg{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:11px;
+  background:#F2E5D1;border:1px solid var(--line);border-radius:17px;
+  box-shadow:inset 0 1px 2px rgba(120,84,48,.07);
+}
+.seg-btn{
+  appearance:none;font-family:inherit;cursor:pointer;border:0;background:transparent;
+  color:#A5794F;font-size:12px;font-weight:900;padding:10px 3px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  transition:background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.seg-btn.active{background:var(--card);color:var(--brown-d);box-shadow:0 3px 9px rgba(120,84,48,.15)}
+.seg-btn:active{transform:scale(.97)}
+.lib-body{display:none}
+.lib-body.active{display:block;animation:fadeUp .3s cubic-bezier(.2,.85,.25,1)}
+
+/* 유입 상세 줄 */
+.if-detail{margin-top:9px;border-top:1px dashed #EBDCC5;padding-top:7px}
+.if-detail .ir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0;font-size:11px}
+.if-detail .ir span{color:var(--muted);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.if-detail .ir b{color:var(--ink2);font-weight:900;flex:0 0 auto}
+
+/* 검색어 줄 */
+.kw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #F5ECDF;font-size:11.5px}
+.kw:last-child{border-bottom:0}
+.kw span{color:var(--ink2);font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kw b{color:var(--brown);font-weight:900;flex:0 0 auto}
+
+/* 작은 표(집계 대기 틀) */
+.mini-tbl{width:100%;border-collapse:collapse}
+.mini-tbl th{font-size:10.5px;color:var(--muted);font-weight:800;padding:1px 0 7px;text-align:right;white-space:nowrap}
+.mini-tbl th:first-child{text-align:left}
+.mini-tbl td{font-size:11.5px;font-weight:800;color:var(--ink2);padding:8px 0;border-top:1px solid #F5ECDF;text-align:right;white-space:nowrap}
+.mini-tbl td:first-child{text-align:left;color:var(--ink);font-weight:900;padding-right:8px}
+.mini-tbl td.mid{text-align:center}
+.mini-tbl td .wait{
+  display:inline-block;font-size:10.5px;font-weight:800;color:#A97B26;
+  background:#FDF3DE;border:1px dashed #EFD9AC;border-radius:999px;padding:4px 9px;
+  white-space:normal;line-height:1.4;
+}
+.tbl-note{margin:8px 0 0;font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.6;word-break:keep-all}
+.tbl-note b{color:#A97B26;font-weight:900}
+.dsplit{font-size:11px;font-weight:900;color:var(--green);margin:0 0 3px}
+a.item{text-decoration:none;color:inherit}
+a.item:active{transform:scale(.99)}
 </style>
 </head>
 <body>
@@ -550,107 +597,251 @@ body{font-size:15.5px}
       <div class="card" style="margin-top:14px;background:linear-gradient(180deg,#FFFDF8,#FBF3E5)">
         <div class="row" style="border-bottom:0;padding:2px 0">
           <span class="k" style="font-size:12px">📌 오늘 챙길 것</span>
-          <span class="v" style="font-size:12px">'오늘도 찰떡' 애드포스트 검수 중 (12/1 신청)</span>
+          <span class="v" style="font-size:12px">서재에서 두 블로그 전환해 보기</span>
         </div>
         <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;font-weight:600">
-          어제 153회·138명 역대 최고 기록에 PS5 정산 완료까지! 🎉 웰핀 히터 글은 블로 영상+사진 3장으로 임시저장할지 골라 주세요.
+          12/2 124회·118명, 웰핀 히터 후기 14번째 발행, 애드포스트 승인까지! 🎉 이제 '오늘의 화제' 통계 캡처만 주시면 서재에 채워 둘게요.
         </p>
       </div>
     </section>
 
     <!-- ============ 3. 서재 ============ -->
     <section class="panel" id="panel-blog" role="tabpanel">
-      <div class="card">
-        <div class="pc-top" style="margin-bottom:8px">
-          <span class="t">📚 오늘도 찰떡</span>
-          <span class="c" style="font-size:11px;color:var(--green)">● 운영 중 · 애드포스트 검수중</span>
-        </div>
-        <div class="pc-top" style="margin-bottom:6px">
-          <span style="font-size:11.5px;color:var(--muted);font-weight:800">누적 공개 13편</span>
-          <span style="font-size:11.5px;font-weight:900;color:var(--brown)">역대 최고 153회 · 138명 🎉</span>
-        </div>
-        <div class="bar"><i style="width:100%"></i></div>
+      <div class="seg" role="tablist" aria-label="서재 블로그 전환">
+        <button class="seg-btn active" role="tab" aria-selected="true" aria-controls="lib-tteok" data-lib="tteok"><span aria-hidden="true">🍼</span> 오늘도 찰떡</button>
+        <button class="seg-btn" role="tab" aria-selected="false" aria-controls="lib-topic" data-lib="topic"><span aria-hidden="true">🔥</span> 오늘의 화제</button>
+      </div>
 
-        <div class="stats">
-          <div class="stat hl">
-            <div class="lbl">공개한 글</div>
-            <div class="num">13<small>편</small></div>
-            <div class="sub">12/1 장난감 후기 발행 완료!</div>
+      <!-- ------- A. 오늘도 찰떡 ------- -->
+      <div class="lib-body active" id="lib-tteok" role="tabpanel" aria-label="오늘도 찰떡">
+        <div class="card">
+          <div class="pc-top" style="margin-bottom:6px">
+            <span class="t">🍼 오늘도 찰떡</span>
+            <span class="c" style="font-size:11px;color:var(--green)">● 운영 중 · 애드포스트 승인</span>
           </div>
-          <div class="stat">
-            <div class="lbl">12/1 조회수</div>
-            <div class="num">153<small>회</small></div>
-            <div class="sub">순방문자 138명 · 역대 최고!</div>
+          <div class="pc-top" style="margin-bottom:6px">
+            <span style="font-size:11.5px;color:var(--muted);font-weight:800">누적 공개 14편</span>
+            <span style="font-size:11.5px;font-weight:900;color:var(--brown)">12/2 124회 · 118명</span>
           </div>
-          <div class="stat wide">
-            <div class="if-h">
-              <span class="lbl">유입 경로 <b>12/1</b></span>
-              <span class="pill"><span class="pe" aria-hidden="true">📱 </span>모바일 홈판 12일 연속</span>
+          <div class="bar"><i style="width:100%"></i></div>
+
+          <div class="stats">
+            <div class="stat hl">
+              <div class="lbl">공개한 글</div>
+              <div class="num">14<small>편</small></div>
+              <div class="sub">12/2 웰핀 히터 후기 발행</div>
             </div>
-            <div class="if-row">
-              <div class="if-col">
-                <div class="k">검색 유입</div>
-                <div class="v">79.73<small>%</small></div>
+            <div class="stat">
+              <div class="lbl">12/2 조회수</div>
+              <div class="num">124<small>회</small></div>
+              <div class="sub">방문자 118명 · 공감 4 · 댓글 3</div>
+            </div>
+            <div class="stat wide">
+              <div class="if-h">
+                <span class="lbl">유입 경로 <b>12/2</b></span>
+                <span class="pill">12/2 확정</span>
               </div>
-              <span class="if-div" aria-hidden="true"></span>
-              <div class="if-col">
-                <div class="k">홈판·구독</div>
-                <div class="v">12.16<small>%</small></div>
+              <div class="if-row">
+                <div class="if-col">
+                  <div class="k">검색 유입</div>
+                  <div class="v">83.3<small>%</small></div>
+                </div>
+                <span class="if-div" aria-hidden="true"></span>
+                <div class="if-col">
+                  <div class="k">모바일 홈판</div>
+                  <div class="v">12.50<small>%</small></div>
+                </div>
               </div>
+              <div class="if-detail">
+                <div class="ir"><span>모바일 통합검색</span><b>41.67%</b></div>
+                <div class="ir"><span>모바일 블로그검색</span><b>32.50%</b></div>
+                <div class="ir"><span>PC 통합검색</span><b>5.83%</b></div>
+                <div class="ir"><span>PC 블로그검색</span><b>3.33%</b></div>
+                <div class="ir"><span>기타</span><b>4.16%</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(180deg,#FFFDF8,#FBF3E5)">
+          <p style="margin:0;font-size:11.5px;color:#7A5031;line-height:1.7;font-weight:700">
+            🎉 애드포스트 12/2 15:05 승인 완료! 첫 수익이 집계되면 여기에 바로 올려 둘게요.
+          </p>
+        </div>
+
+        <div class="sec-title">어제 많이 읽힌 글 <span class="n">12/2</span></div>
+        <div class="card" style="padding:8px 16px">
+          <div class="rank"><span class="no">3</span><span class="nm">라라밤 선반</span><span class="track"><i style="width:100%"></i></span><span class="cnt">17</span></div>
+          <div class="rank"><span class="no">4</span><span class="nm">5~6개월 아기 장난감</span><span class="track"><i style="width:65%"></i></span><span class="cnt">11</span></div>
+          <div class="rank"><span class="no">5</span><span class="nm">리필드 산후탈모</span><span class="track"><i style="width:53%"></i></span><span class="cnt">9</span></div>
+          <div class="rank"><span class="no">6</span><span class="nm">바디수트 3종</span><span class="track"><i style="width:53%"></i></span><span class="cnt">9</span></div>
+          <div class="rank"><span class="no">7</span><span class="nm">두두 그림자극장</span><span class="track"><i style="width:53%"></i></span><span class="cnt">9</span></div>
+          <div class="rank"><span class="no">8</span><span class="nm">아기 실내복</span><span class="track"><i style="width:47%"></i></span><span class="cnt">8</span></div>
+          <div class="rank"><span class="no">9</span><span class="nm">웰핀 에어히터 프로 2</span><span class="track"><i style="width:41%"></i></span><span class="cnt">7</span></div>
+          <div class="rank"><span class="no">10</span><span class="nm">겨울 방한템</span><span class="track"><i style="width:35%"></i></span><span class="cnt">6</span></div>
+          <div class="rank"><span class="no">11</span><span class="nm">아기 로션 4종</span><span class="track"><i style="width:24%"></i></span><span class="cnt">4</span></div>
+          <p class="tbl-note" style="padding-bottom:4px">3위부터 확인된 글만 담았어요 (1·2위는 캡처 오면 채울게요).</p>
+        </div>
+
+        <div class="sec-title">주요 유입 검색어 <span class="n">12/2</span></div>
+        <div class="card" style="padding:9px 15px">
+          <div class="kw"><span>아프리콧스튜디오 빕</span><b>10.00%</b></div>
+          <div class="kw"><span>리뗀클로르 트롤리</span><b>3.33%</b></div>
+          <div class="kw"><span>두두 그림자극장</span><b>2.50%</b></div>
+          <div class="kw"><span>리뗀클로르 트롤리 수납함</span><b>2.50%</b></div>
+          <div class="kw"><span>리필드 내돈내산</span><b>2.50%</b></div>
+        </div>
+
+        <div class="sec-title">역대 기록 <span class="n">최고</span></div>
+        <div class="card" style="padding:11px 14px;display:flex;gap:10px;align-items:center">
+          <div style="width:32px;height:32px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;font-size:15px;background:#F8EEDD;border:1px solid #F0E1C9">🏆</div>
+          <div style="min-width:0">
+            <div style="font-size:12px;font-weight:800;color:var(--ink);line-height:1.55;word-break:keep-all">12/1 <b>153회 · 138명</b> — 조회수·방문자 모두 역대 최고!</div>
+            <div style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px">직전 최고 11-25(110회·102명) 대비 +43회 · +36명</div>
+          </div>
+        </div>
+
+        <div class="sec-title">대기 중인 글감 <span class="n">1</span></div>
+        <div class="card">
+          <div class="draft">
+            <div class="tile">🪞</div>
+            <div>
+              <div class="t1">아기방 아치형 거울</div>
+              <div class="t2">구매내역 39,900원 확보 · <b>낮에 다시 찍어 주세요</b><br>얼굴·액자가 비쳐서 재촬영만 되면 초안 써 둘게요</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card" style="padding:11px 14px;display:flex;gap:10px;align-items:center">
-        <div style="width:32px;height:32px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;font-size:15px;background:#F8EEDD;border:1px solid #F0E1C9">🧸</div>
-        <div style="min-width:0">
-          <div style="font-size:10.5px;font-weight:800;color:var(--green)">12/1 밤 발행 완료 · 13번째 글</div>
-          <div style="font-size:12px;font-weight:800;color:var(--ink);line-height:1.55;margin-top:2px;word-break:keep-all">[내돈내산] 5~6개월 아기 장난감 후기｜에듀테이블·하베브릭스 변신큐브</div>
-          <div style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:3px">12/2 07:05 기준 조회 8 · 댓글 1</div>
-        </div>
-      </div>
+      <!-- ------- B. 오늘의 화제 ------- -->
+      <div class="lib-body" id="lib-topic" role="tabpanel" aria-label="오늘의 화제">
+        <div class="card">
+          <div class="pc-top" style="margin-bottom:6px">
+            <span class="t">🔥 오늘의 화제</span>
+            <span class="bst hold">애드포스트 보류</span>
+          </div>
+          <div class="pc-top" style="margin-bottom:6px">
+            <span style="font-size:11.5px;color:var(--muted);font-weight:800">blog.naver.com/01031227315</span>
+            <span style="font-size:11.5px;font-weight:900;color:var(--brown)">본계정</span>
+          </div>
+          <div class="bar"><i style="width:100%"></i></div>
 
-      <div class="sec-title">어제 많이 읽힌 글 <span class="n">12/1</span></div>
-      <div class="card" style="padding:8px 16px">
-        <div class="rank"><span class="no top">1</span><span class="nm">아기 빕 3종 비교</span><span class="track"><i style="width:100%"></i></span><span class="cnt">52</span></div>
-        <div class="rank"><span class="no">2</span><span class="nm">리뗀클로르 트롤리</span><span class="track"><i style="width:40%"></i></span><span class="cnt">21</span></div>
-        <div class="rank"><span class="no">3</span><span class="nm">유팡 맘마존 선반</span><span class="track"><i style="width:35%"></i></span><span class="cnt">18</span></div>
-        <div class="rank"><span class="no">4</span><span class="nm">바디수트 3종 사이즈</span><span class="track"><i style="width:27%"></i></span><span class="cnt">14</span></div>
-        <div class="rank"><span class="no">5</span><span class="nm">리필드 산후탈모</span><span class="track"><i style="width:21%"></i></span><span class="cnt">11</span></div>
-      </div>
-
-      <div class="sec-title">역대 기록 <span class="n">12/1</span></div>
-      <div class="card" style="padding:11px 14px;display:flex;gap:10px;align-items:center">
-        <div style="width:32px;height:32px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;font-size:15px;background:#F8EEDD;border:1px solid #F0E1C9">🏆</div>
-        <div style="min-width:0">
-          <div style="font-size:12px;font-weight:800;color:var(--ink);line-height:1.55;word-break:keep-all">12/1 <b>153회 · 138명</b> — 조회수·방문자 모두 역대 최고!</div>
-          <div style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px">직전 최고 11-25(110회·102명) 대비 +43회 · +36명</div>
-        </div>
-      </div>
-
-      <div class="sec-title">대기 중인 글감 <span class="n">2</span></div>
-      <div class="card">
-        <div class="draft">
-          <div class="tile">🪞</div>
-          <div>
-            <div class="t1">아기방 아치형 거울</div>
-            <div class="t2">구매내역 39,900원 확보 · <b>낮에 다시 찍어 주세요</b><br>얼굴·액자가 비쳐서 재촬영만 되면 초안 써 둘게요</div>
+          <div class="stats">
+            <div class="stat hl">
+              <div class="lbl">공개한 글</div>
+              <div class="num">2<small>편</small></div>
+              <div class="sub">12/1 첫 글 · 12/2 국민연금</div>
+            </div>
+            <div class="stat">
+              <div class="lbl">애드포스트</div>
+              <div class="num" style="font-size:20px;letter-spacing:-.6px">보류</div>
+              <div class="sub">12월 재검수 대기</div>
+            </div>
           </div>
         </div>
-        <div class="draft">
-          <div class="tile">🔥</div>
-          <div>
-            <div class="t1">웰핀 에어히터 프로2</div>
-            <div class="t2">언박싱 영상 완료 · <b>실사용 사진 2~3장 대기</b><br>사진만 오면 13번째 글 후보로 바로 써 둘게요</div>
+
+        <div class="sec-title">발행 글 <span class="n">2</span></div>
+        <a class="item" href="https://blog.naver.com/01031227315/224499754338" target="_blank" rel="noopener">
+          <div class="tile">📰</div>
+          <div class="txt">
+            <div class="t1">「“병원비 연 22만 원 줄어드는 사람들” 12월 1일부터 달라진 4가지」</div>
+            <div class="t2">12/01 · 경제·생활정보</div>
+          </div>
+          <span class="bst">보기 ↗</span>
+        </a>
+        <div class="item">
+          <div class="tile">📊</div>
+          <div class="txt">
+            <div class="t1">「1970~1973년생 국민연금 수령 나이, 68세 소문 진짜일까? 조기수령 30% 감액 조건」</div>
+            <div class="t2">12/02 · 경제·생활정보</div>
+          </div>
+          <span class="bst hold">링크 대기</span>
+        </div>
+
+        <div class="sec-title">날짜별 방문자·조회수 <span class="n">집계 대기</span></div>
+        <div class="card" style="padding:12px 15px 10px">
+          <table class="mini-tbl" aria-label="날짜별 방문자와 조회수">
+            <thead><tr><th>날짜</th><th>방문자</th><th>조회수</th></tr></thead>
+            <tbody>
+              <tr><td>12/01</td><td colspan="2" class="mid"><span class="wait">집계 대기 (캡처 전달 시 바로 반영)</span></td></tr>
+              <tr><td>12/02</td><td colspan="2" class="mid"><span class="wait">집계 대기 (캡처 전달 시 바로 반영)</span></td></tr>
+            </tbody>
+          </table>
+          <p class="tbl-note">지금은 실시간 통계 수집이 잠시 멈춰 있어요. 숫자를 지어내지 않고, 캡처를 주시면 바로 채워 넣을게요.</p>
+        </div>
+
+        <div class="sec-title">글별 홈판·검색 유입 <span class="n">2편</span></div>
+        <div class="card" style="padding:12px 15px 10px">
+          <table class="mini-tbl" aria-label="글별 검색과 홈판 유입">
+            <thead><tr><th>글</th><th>검색</th><th>홈판</th></tr></thead>
+            <tbody>
+              <tr><td>병원비 22만 원… 4가지</td><td>-</td><td>-</td></tr>
+              <tr><td>1970~73년생 국민연금</td><td>-</td><td>-</td></tr>
+            </tbody>
+          </table>
+          <p class="tbl-note">통계 캡처 전달 시 글별 유입 반영</p>
+        </div>
+
+        <div class="sec-title">소재 후보와 초안 보관 <span class="n">5</span></div>
+        <div class="card">
+          <div class="dsplit">✅ 임시저장 완료 · 발행 대기 3</div>
+          <div class="draft">
+            <div class="tile">💼</div>
+            <div>
+              <div class="t1">워런 버핏 별세 향년 96세, 버크셔 해서웨이 주가와 남은 재산은?</div>
+              <div class="t2"><b>오늘의 이슈</b> · 발행할 때 카테고리만 고르면 돼요</div>
+            </div>
+          </div>
+          <div class="draft">
+            <div class="tile">🏦</div>
+            <div>
+              <div class="t1">토스뱅크 박스 쌓기 후기</div>
+              <div class="t2"><b>경제·생활정보</b> · 4,000원·4,500원 구간 캡처 2장 포함</div>
+            </div>
+          </div>
+          <div class="draft">
+            <div class="tile">🌙</div>
+            <div>
+              <div class="t1">마그네슘 숙면 글 초안 + 이미지 3장</div>
+              <div class="t2"><b>임시저장 대기</b> · 이미지 3장까지 준비됨</div>
+            </div>
+          </div>
+          <div class="dsplit" style="margin-top:13px;color:#B08A55">💡 다음 소재 후보 2</div>
+          <div class="draft">
+            <div class="tile">🧾</div>
+            <div>
+              <div class="t1">12월 연말정산·환급금 체크</div>
+              <div class="t2">연말정산 미리보기 → 놓친 환급금 순서로</div>
+            </div>
+          </div>
+          <div class="draft">
+            <div class="tile">♨️</div>
+            <div>
+              <div class="t1">겨울 난방비·에너지바우처</div>
+              <div class="t2">12월 고지서와 바우처 신청 조건 중심으로</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="card" style="background:linear-gradient(180deg,#FFFDF8,#FBF3E5)">
-        <p style="margin:0;font-size:11.5px;color:#7A5031;line-height:1.7;font-weight:700">
-          💡 12월 1일이에요 — 오늘 '오늘도 찰떡' 애드포스트(본계정에 미디어 추가) 신청만 하면 돼요. 1:1 문의 답변은 영업일 5일 안에 와요.
-        </p>
+        <div class="sec-title">7일 단위 성과 비교 <span class="n">이번 주 vs 지난 주</span></div>
+        <div class="card" style="padding:12px 15px 10px">
+          <table class="mini-tbl" aria-label="7일 단위 성과 비교">
+            <thead><tr><th>항목</th><th>이번 주</th><th>지난 주</th></tr></thead>
+            <tbody>
+              <tr><td>방문자</td><td>-</td><td>-</td></tr>
+              <tr><td>조회수</td><td>-</td><td>-</td></tr>
+              <tr><td>홈판 유입</td><td>-</td><td>-</td></tr>
+              <tr><td>발행 편수</td><td><b style="color:var(--brown)">2편</b></td><td>-</td></tr>
+            </tbody>
+          </table>
+          <p class="tbl-note">- 표시는 <b style="color:#A97B26">집계 중</b>이에요. 주간 통계 캡처가 오면 채워 넣을게요.</p>
+        </div>
+
+        <div class="card" style="background:linear-gradient(180deg,#FFFDF8,#FBF3E5)">
+          <p style="margin:0;font-size:11.5px;color:#7A5031;line-height:1.7;font-weight:700">
+            📌 매일 07:30에 그날 이슈로 임시저장 초안을 만들어 둬요. 발행은 민채 대표님이 직접!
+          </p>
+        </div>
       </div>
     </section>
 
@@ -660,13 +851,17 @@ body{font-size:15.5px}
       <div class="card money">
         <div class="money-top">
           <div>
-            <div class="lbl">구매확정 대기</div>
-            <div class="big">9,750<small>원</small></div>
+            <div class="lbl">받을 돈</div>
+            <div class="big">0<small>원</small></div>
           </div>
           <div style="text-align:right">
-            <div class="lbl">PS5 정산 완료</div>
-            <div class="big" style="font-size:20px;color:#2E7D32">800,880<small>원</small></div>
+            <div class="lbl">미정산 건</div>
+            <div class="big" style="font-size:20px;color:#2E7D32">없음 ✓</div>
           </div>
+        </div>
+        <div class="money-list">
+          <div class="ml"><span class="k">스톡 판매 수익</span><span class="v">US$0.00</span></div>
+          <div class="ml"><span class="k">심사 중</span><span class="v">셔터스톡 3장 · 크라우드픽 5컷</span></div>
         </div>
       </div>
 
@@ -695,24 +890,6 @@ body{font-size:15.5px}
         </div>
         <span class="bst hold">할 일</span>
       </div>
-
-      <div class="sec-title">💰 받을 돈 <span class="n">2</span></div>
-      <div class="item">
-        <div class="tile">♨️</div>
-        <div class="txt">
-          <div class="t1">웰핀 히터 구매확정 9,750원</div>
-          <div class="t2">네이버 마이쇼핑 → 구매확정 누르면 끝</div>
-        </div>
-        <span class="bst wait">대기</span>
-      </div>
-      <div class="item" style="margin-bottom:0">
-        <div class="tile">🎮</div>
-        <div class="txt">
-          <div class="t1">PS5 슬림 디지털</div>
-          <div class="t2">번개장터 852,000원 판매 · 12/1 구매확정<br>800,880원 정산 완료 🎉</div>
-        </div>
-        <span class="bst" style="background:#E8F5E9;color:#2E7D32">정산 완료</span>
-      </div>
     </section>
 
     <!-- ============ 5. 메모 ============ -->
@@ -740,7 +917,7 @@ body{font-size:15.5px}
 
   <div class="foot">
     <b>또치 비서실</b> · 민채 대표님 전용<br>
-    체크리스트와 메모는 민채 대표님 기기 브라우저에만 저장돼요 · 2026. 12. 1. 기준
+    체크리스트와 메모는 민채 대표님 기기 브라우저에만 저장돼요 · 2026. 12. 3. 기준
   </div>
 </div>
 
@@ -786,30 +963,46 @@ body{font-size:15.5px}
     t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); });
   });
 
+  /* ---------- 서재: 블로그 전환(오늘도 찰떡 / 오늘의 화제) ---------- */
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
+  function showLib(name){
+    segBtns.forEach(function(b){
+      var on = b.getAttribute("data-lib") === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lib-body"), function(p){
+      p.classList.toggle("active", p.id === "lib-" + name);
+    });
+  }
+  segBtns.forEach(function(b){
+    b.addEventListener("click", function(){ showLib(b.getAttribute("data-lib")); });
+  });
+
   /* ---------- 오피스 맵 ---------- */
   var PARTS = {
     hq: {
       icon:"🎯", name:"지휘실", sub:"또치 본부 · 총괄 데스크", status:"가동 중",
       rows:[
-        ["오늘", "12월 1일 화요일"],
+        ["오늘", "12월 3일 목요일"],
         ["할 일", "작업실 탭에 오늘 할 일 정리"],
-        ["진행 중", "'오늘도 찰떡' 애드포스트 검수 중 (12/1 신청)"],
-        ["어제 성과", "153회·138명 역대 최고 + PS5 정산 완료"],
+        ["진행 중", "서재에 '오늘의 화제' 탭 추가 · 12월 재검수 대기"],
+        ["어제 성과", "12/2 124회·118명 · 웰핀 히터 후기 14번째 발행"],
         ["지금", "민채 대표님 지시 기다리는 중"]
       ],
-      note:"12/1 블로그 153회·138명 역대 최고 기록에 PS5 800,880원 정산까지 끝난 기분 좋은 아침이에요! 오늘도 차근차근 챙겨 둘게요 💛"
+      note:"'오늘도 찰떡' 애드포스트 승인까지 끝났으니, 이제 서재에서 두 블로그를 나란히 볼 수 있어요! 오늘도 차근차근 챙겨 둘게요 💛"
     },
     blog: {
       icon:"📚", name:"문학실", sub:"오늘도 찰떡 · 글 쓰는 방", status:"가동 중",
       rows:[
-        ["공개한 글", "13편 (12/1 장난감 후기 발행)"],
-        ["어제 조회수", "153회 · 방문자 138명 (역대 최고)"],
-        ["검색 유입", "79.73%"],
-        ["홈판·구독", "12.16% · 12일 연속"],
-        ["어제 1위", "아기 빕 3종 비교 52회"],
-        ["애드포스트", "검수중 (12/1 신청 · 5영업일)"]
+        ["오늘도 찰떡", "공개 14편 · 12/2 124회·118명"],
+        ["검색 유입", "83.3% (모바일 통합 41.67% 포함)"],
+        ["모바일 홈판", "12.50%"],
+        ["12/2 톱", "라라밤 선반 17회 · 장난감 11회"],
+        ["애드포스트", "12/2 15:05 승인 완료 🎉"],
+        ["오늘의 화제", "공개 2편 · 애드포스트 보류"]
       ],
-      note:"어제 빕 3종 비교 글이 52회로 폭발하면서 조회수·방문자 모두 역대 최고를 찍었어요! 오늘도 7시 30분 '오늘의 화제' 초안까지 챙겨 둘게요."
+      note:"서재 탭 위에서 🍼 오늘도 찰떡과 🔥 오늘의 화제를 눌러 전환할 수 있어요. 오늘의 화제는 통계 캡처만 오면 채워 둘게요."
     },
     stock: {
       icon:"🪙", name:"화수분실", sub:"사진 심사 · 스톡 업로드", status:"가동 중",
@@ -825,19 +1018,19 @@ body{font-size:15.5px}
     shop: {
       icon:"🧮", name:"회계실", sub:"판매 · 정산 · 받을 돈", status:"가동 중",
       rows:[
-        ["웰핀 히터", "구매확정 9,750원 남음"],
-        ["PS5 슬림", "번개장터 852,000원 · 12/1 구매확정 완료"],
-        ["PS5 정산", "800,880원 정산 완료 🎉"],
-        ["레꼴뜨 초퍼", "크림 화이트 공구(79,000원) 배송 대기"]
+        ["판매·정산", "미정산 건 없음 ✓"],
+        ["레꼴뜨 초퍼", "크림 화이트 공구(79,000원) 배송 대기"],
+        ["스톡", "셔터스톡 공개 3장 · 심사 중 3장"],
+        ["크라우드픽", "5컷 심사 중"]
       ],
-      note:"PS5 정산까지 깔끔하게 끝났어요! 웰핀 구매확정 9,750원과 레꼴뜨 초퍼 배송만 챙기면 돼요 :)"
+      note:"정산은 모두 끝나서 받을 돈 0원이에요. 이제 레꼴뜨 초퍼 배송만 챙기면 돼요 :)"
     },
     lounge: {
       icon:"☕", name:"라운지", sub:"잠깐 쉬어가는 자리", status:"대기 중",
       rows:[
         ["지금", "찰떡이 기상 전 고요한 아침"],
-        ["어제 하이라이트", "153회·138명 신기록 + PS5 정산 완료"],
-        ["남은 한 걸음", "애드포스트 검수 대기 + 레꼴뜨 초퍼 배송"],
+        ["어제 하이라이트", "12/2 124회·118명 + 웰핀 히터 글 발행"],
+        ["남은 한 걸음", "레꼴뜨 초퍼 배송 + 오늘의 화제 통계 채우기"],
         ["또치 한마디", "천천히 해도 괜찮아요"]
       ],
       note:"잠깐 쉬어도 괜찮아요. 나머지는 제가 챙겨 둘게요 ☕"
@@ -906,10 +1099,8 @@ body{font-size:15.5px}
 
   /* ---------- 작업실 ---------- */
   var TODOS = [
-    {id:"t12", t:"웰핀 히터 글(블로 영상+사진 3장) 임시저장 여부 고르기", tags:[["블로그",""]]},
     {id:"t11", t:"사천 여행 물놀이 준비물 — 6개월 수영복 · 배튜브 · 방수기저귀 3단계", tags:[["여행",""]]},
     {id:"t13", t:"레꼴뜨 무선 초퍼 RCP-7(크림 화이트) 배송 확인", tags:[["쇼핑",""]]},
-    {id:"t3", t:"네이버 본계정 웰핀 히터 구매확정 9,750원 챙기기", tags:[["수익","g"]]},
     {id:"t4", t:"iCloud 공유앨범에 스톡 사진 원본 추가하기", tags:[["스톡",""]]},
     {id:"t2", t:"스윙키 보드 공구(79,000원) vs 중고 에어스텝퍼(5만 원대) 고르기", tags:[["고민 중","y"]]}
   ];
